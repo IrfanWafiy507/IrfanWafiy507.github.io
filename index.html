@@ -1,266 +1,1835 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The personal e-portfolio of Muhammad Firdaus Bin Amir, a Computer Science (Data Engineering) student at Universiti Teknologi Malaysia.">
-  <title>Muhammad Firdaus Bin Amir | E-Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <!-- ==========================================================================
+       META & GITHUB PAGES CONFIGURATION
+       Pure HTML5 & CSS3 — Zero External JavaScript Frameworks
+       ========================================================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Muhammad Irfan Wafiy bin Amat Salihen (Irfan Wafiy) — Data Engineering Student at Universiti Teknologi Malaysia (UTM). Neo-Anime & Manga E-Portfolio." />
+  <meta name="theme-color" content="#0d0d12" />
+  <title>Irfan Wafiy | Data Engineering E-Portfolio</title>
+
+  <!-- Inline SVG Favicon featuring "IW" in Neo-Anime Palette (#ff2a85, #ffd600, #0d0d12) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%23ffd600' stroke='%230d0d12' stroke-width='5'/%3E%3Crect x='10' y='10' width='44' height='44' rx='6' fill='%230d0d12'/%3E%3Ctext x='32' y='41' font-family='sans-serif' font-weight='900' font-size='24' fill='%23ff2a85' text-anchor='middle' letter-spacing='-1'%3EIW%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Bangers, Chakra Petch, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. NEO-ANIME & MANGA DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --paper-bg: #f6f7fc;
+      --panel-white: #ffffff;
+      --ink-dark: #0d0d12;
+      --ink-panel: #141624;
+      --ink-muted: #434963;
+
+      /* Neo-Anime Accent Palette */
+      --sakura-pink: #ff2a85;
+      --cyber-cyan: #00e5ff;
+      --sunshine-yellow: #ffd600;
+      --electric-violet: #8b5cf6;
+      --lime-spark: #a3e635;
+
+      /* Manga Borders & Hard-Offset Comic Drop Shadows */
+      --border-ink: 3px solid var(--ink-dark);
+      --border-thin: 2px solid var(--ink-dark);
+      --shadow-hard: 6px 6px 0px var(--ink-dark);
+      --shadow-hard-lg: 10px 10px 0px var(--ink-dark);
+      --shadow-pink: 8px 8px 0px var(--sakura-pink);
+      --shadow-cyan: 8px 8px 0px var(--cyber-cyan);
+      --shadow-yellow: 8px 8px 0px var(--sunshine-yellow);
+
+      /* Typography Tokens */
+      --font-comic: 'Bangers', 'Chakra Petch', sans-serif;
+      --font-display: 'Chakra Petch', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --container-max: 1140px;
+      --transition-snap: 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    /* ==========================================================================
+       2. RESET, HALFTONE SCREENTONES & ACCESSIBILITY
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--paper-bg);
+      color: var(--ink-dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+      /* Classic Manga Halftone Screentone Texture */
+      background-image:
+        radial-gradient(rgba(13, 13, 18, 0.12) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(255, 42, 133, 0.08) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+    }
+
+    /* Subtle Diagonal Manga Speed-Line Overlay */
+    .speed-lines-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.035;
+      background: repeating-linear-gradient(
+        -35deg,
+        var(--ink-dark),
+        var(--ink-dark) 2px,
+        transparent 2px,
+        transparent 18px
+      );
+    }
+
+    @keyframes fillGauge {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes tickerSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Respect User Reduced Motion Preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--sakura-pink);
+      outline-offset: 3px;
+    }
+
+    /* Skip Link for Keyboard Accessibility */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      z-index: 200;
+      background: var(--sunshine-yellow);
+      color: var(--ink-dark);
+      font-family: var(--font-display);
+      font-weight: 700;
+      padding: 0.6rem 1rem;
+      border: var(--border-ink);
+      box-shadow: 4px 4px 0px var(--ink-dark);
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    /* ==========================================================================
+       3. CHAPTER SECTION HEADERS
+       ========================================================================== */
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 4px solid var(--ink-dark);
+    }
+
+    .chapter-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .chapter-num {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--panel-white);
+      background: var(--ink-dark);
+      padding: 0.35rem 0.75rem;
+      border: 2px solid var(--ink-dark);
+      box-shadow: 3px 3px 0px var(--sakura-pink);
+      letter-spacing: 0.05em;
+    }
+
+    .chapter-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      line-height: 1.05;
+    }
+
+    .jp-badge {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: var(--sunshine-yellow);
+      color: var(--ink-dark);
+      border: var(--border-thin);
+      padding: 0.25rem 0.75rem;
+      box-shadow: 3px 3px 0px var(--ink-dark);
+      transform: rotate(-1.5deg);
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION HUD (STICKY MANGA HEADER)
+       ========================================================================== */
+    .hud-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--panel-white);
+      border-bottom: 4px solid var(--ink-dark);
+      box-shadow: 0 5px 0px rgba(13, 13, 18, 0.12);
+    }
+
+    .hud-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .hud-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+      background: var(--sunshine-yellow);
+      border: var(--border-ink);
+      padding: 0.35rem 0.85rem;
+      box-shadow: 4px 4px 0px var(--ink-dark);
+      transition: transform var(--transition-snap), box-shadow var(--transition-snap);
+    }
+
+    .hud-brand:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--sakura-pink);
+    }
+
+    .hud-brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--ink-dark);
+      color: var(--cyber-cyan);
+      padding: 0.12rem 0.45rem;
+    }
+
+    .hud-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .hud-nav a {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 0.45rem 0.75rem;
+      border: 2px solid transparent;
+      transition: all var(--transition-snap);
+    }
+
+    .hud-nav a:hover {
+      background: var(--cyber-cyan);
+      border: 2px solid var(--ink-dark);
+      box-shadow: 3px 3px 0px var(--ink-dark);
+      transform: translateY(-2px);
+    }
+
+    .hud-nav a.hud-summon-link {
+      background: var(--sakura-pink);
+      color: var(--panel-white);
+      border: 2px solid var(--ink-dark);
+      box-shadow: 3px 3px 0px var(--ink-dark);
+    }
+
+    .hud-nav a.hud-summon-link:hover {
+      background: var(--sunshine-yellow);
+      color: var(--ink-dark);
+      box-shadow: 4px 4px 0px var(--ink-dark);
+    }
+
+    /* ==========================================================================
+       5. CH. 01 // PROFILE (CHARACTER SPLASH SCREEN HERO)
+       ========================================================================== */
+    .hero-section {
+      padding: 3rem 0 4rem;
+    }
+
+    .splash-grid {
+      display: grid;
+      grid-template-columns: 1fr 285px;
+      gap: 1.85rem;
+      align-items: start;
+    }
+
+    .manga-panel {
+      background: var(--panel-white);
+      border: var(--border-ink);
+      box-shadow: var(--shadow-hard-lg);
+      position: relative;
+      padding: 2.25rem;
+    }
+
+    .hero-main-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .sfx-sticker {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.25rem;
+      font-family: var(--font-comic);
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-dark);
+      background: var(--sunshine-yellow);
+      border: var(--border-thin);
+      padding: 0.2rem 0.7rem;
+      box-shadow: 4px 4px 0px var(--sakura-pink);
+      transform: rotate(4deg);
+      user-select: none;
+    }
+
+    .class-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      align-self: flex-start;
+      background: var(--ink-dark);
+      color: var(--cyber-cyan);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      padding: 0.42rem 0.95rem;
+      border: 2px solid var(--ink-dark);
+      box-shadow: 4px 4px 0px var(--sakura-pink);
+      margin-bottom: 1.35rem;
+    }
+
+    .class-lvl {
+      background: var(--sakura-pink);
+      color: var(--panel-white);
+      padding: 0.1rem 0.45rem;
+      font-weight: 800;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.12;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Gradient Manga Ink Highlight on Full Name */
+    .name-gradient-ink {
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 0.18rem 0.6rem;
+      color: var(--panel-white);
+      background: linear-gradient(115deg, var(--sakura-pink) 0%, #c026d3 52%, #2563eb 100%);
+      border: 2.5px solid var(--ink-dark);
+      box-shadow: 5px 5px 0px var(--ink-dark);
+      transform: rotate(-0.6deg);
+    }
+
+    /* Manga Speech Bubble Bio */
+    .speech-bubble {
+      position: relative;
+      background: var(--paper-bg);
+      border: var(--border-thin);
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+      box-shadow: 4px 4px 0px var(--ink-dark);
+    }
+
+    .speech-bubble::before {
+      content: 'BIO // CHARACTER LOG';
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--sakura-pink);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-manga {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.9rem 1.55rem;
+      border: var(--border-ink);
+      cursor: pointer;
+      transition: transform var(--transition-snap), box-shadow var(--transition-snap), background var(--transition-snap);
+    }
+
+    .btn-manga-primary {
+      background: var(--sakura-pink);
+      color: var(--panel-white);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .btn-manga-primary:hover {
+      background: var(--sunshine-yellow);
+      color: var(--ink-dark);
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px var(--ink-dark);
+    }
+
+    .btn-manga-secondary {
+      background: var(--cyber-cyan);
+      color: var(--ink-dark);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .btn-manga-secondary:hover {
+      background: var(--panel-white);
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px var(--sakura-pink);
+    }
+
+    /* Right-Hand Manga Character Card */
+    .character-card {
+      background: var(--ink-panel);
+      color: var(--panel-white);
+      border: var(--border-ink);
+      box-shadow: 10px 10px 0px var(--sakura-pink);
+      padding: 1.15rem;
+      max-width: 285px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .character-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(0, 229, 255, 0.14) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+
+    .avatar-stage {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(145deg, #232842 0%, #0d0d12 100%);
+      border: 3px solid var(--cyber-cyan);
+      box-shadow: 5px 5px 0px var(--sunshine-yellow);
+      margin-bottom: 1rem;
+      height: 225px;
+      overflow: hidden;
+    }
+
+    /* Corner Reticle HUD Accents */
+    .avatar-stage::before,
+    .avatar-stage::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .avatar-stage::before {
+      top: 10px;
+      left: 10px;
+      border-top: 3px solid var(--sunshine-yellow);
+      border-left: 3px solid var(--sunshine-yellow);
+    }
+
+    .avatar-stage::after {
+      bottom: 10px;
+      right: 10px;
+      border-bottom: 3px solid var(--sakura-pink);
+      border-right: 3px solid var(--sakura-pink);
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .avatar-hud-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 3;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: var(--ink-dark);
+      color: var(--cyber-cyan);
+      border: 1.5px solid var(--cyber-cyan);
+      padding: 0.18rem 0.5rem;
+    }
+
+    /* Character Stat Bars */
+    .char-stats {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .hud-stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .hud-stat-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .hud-bar-track {
+      height: 12px;
+      background: #090a10;
+      border: 2px solid var(--panel-white);
+      padding: 1px;
+    }
+
+    .hud-bar-fill {
+      height: 100%;
+      transform-origin: left;
+      animation: fillGauge 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .fill-cpp { width: 90%; background: var(--lime-spark); }
+    .fill-html { width: 92%; background: var(--cyber-cyan); }
+    .fill-css { width: 88%; background: var(--sakura-pink); }
+
+    /* ==========================================================================
+       6. ANIME MARQUEE TICKER STRIP
+       ========================================================================== */
+    .anime-ticker {
+      background: var(--ink-dark);
+      color: var(--sunshine-yellow);
+      border-top: 3px solid var(--ink-dark);
+      border-bottom: 3px solid var(--ink-dark);
+      padding: 0.65rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      animation: tickerSlide 26s linear infinite;
+    }
+
+    .ticker-track span.pink { color: var(--sakura-pink); }
+    .ticker-track span.cyan { color: var(--cyber-cyan); }
+
+    /* ==========================================================================
+       7. CH. 02 // PROJECT (PROJECT BOARD)
+       ========================================================================== */
+    .quests-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.85rem;
+    }
+
+    .quest-panel {
+      background: var(--panel-white);
+      border: var(--border-ink);
+      box-shadow: var(--shadow-hard);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform var(--transition-snap), box-shadow var(--transition-snap);
+    }
+
+    .quest-panel:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 10px 10px 0px var(--sakura-pink);
+    }
+
+    /* Full Poster Frame for Industry Talk Posters */
+    .quest-poster-frame {
+      height: 295px;
+      border-bottom: var(--border-ink);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.55rem 1rem 1rem;
+      background-color: #0b162c;
+      background-image: radial-gradient(rgba(0, 229, 255, 0.16) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+
+    .quest-poster-frame.poster-ortech {
+      background-color: #070d1f;
+      background-image: radial-gradient(rgba(255, 42, 133, 0.16) 1.5px, transparent 1.5px);
+    }
+
+    .talk-poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border: 2px solid var(--ink-dark);
+      box-shadow: 4px 4px 0px var(--ink-dark);
+      background: #0b162c;
+      transition: transform var(--transition-snap);
+    }
+
+    .quest-panel:hover .talk-poster-img {
+      transform: scale(1.03);
+    }
+
+    /* Vector Illustration Frame for Figma & Data Lifecycle Cards */
+    .quest-art-frame {
+      height: 215px;
+      border-bottom: var(--border-ink);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.3rem 1.25rem 1.1rem;
+    }
+
+    .art-yellow {
+      background-color: var(--sunshine-yellow);
+      background-image: radial-gradient(rgba(13, 13, 18, 0.2) 2px, transparent 2px);
+      background-size: 12px 12px;
+    }
+
+    .art-violet {
+      background-color: var(--electric-violet);
+      background-image: radial-gradient(rgba(13, 13, 18, 0.25) 2px, transparent 2px);
+      background-size: 12px 12px;
+    }
+
+    .rank-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      width: fit-content;
+      max-width: calc(100% - 1.5rem);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.65rem;
+      border: var(--border-thin);
+      box-shadow: 3px 3px 0px var(--ink-dark);
+      z-index: 2;
+    }
+
+    .rank-s {
+      background: var(--sunshine-yellow);
+      color: var(--ink-dark);
+    }
+
+    .rank-a {
+      background: var(--panel-white);
+      color: var(--ink-dark);
+    }
+
+    .quest-jp-tag {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.72rem;
+      background: var(--ink-dark);
+      color: var(--panel-white);
+      padding: 0.2rem 0.55rem;
+      border: 1.5px solid var(--panel-white);
+      z-index: 2;
+    }
+
+    .quest-svg-illustration {
+      width: 100%;
+      max-width: 280px;
+      height: 140px;
+      transition: transform var(--transition-snap);
+    }
+
+    .quest-panel:hover .quest-svg-illustration {
+      transform: scale(1.05) rotate(-0.8deg);
+    }
+
+    .quest-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .quest-title {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+
+    .quest-desc {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    /* Manga Reflection Callout Box */
+    .reflection-box {
+      background: var(--paper-bg);
+      border: 2px solid var(--ink-dark);
+      border-left: 5px solid var(--sakura-pink);
+      box-shadow: 3px 3px 0px var(--ink-dark);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--ink-dark);
+    }
+
+    .reflection-box.reflection-cyan {
+      border-left-color: var(--cyber-cyan);
+    }
+
+    .reflection-label {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--sunshine-yellow);
+      color: var(--ink-dark);
+      border: 1.5px solid var(--ink-dark);
+      padding: 0.1rem 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .quest-footer {
+      margin-top: auto;
+    }
+
+    .loot-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .loot-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--paper-bg);
+      color: var(--ink-dark);
+      border: 2px solid var(--ink-dark);
+      padding: 0.2rem 0.6rem;
+      box-shadow: 2px 2px 0px var(--ink-dark);
+    }
+
+    .quest-actions {
+      display: flex;
+      gap: 0.85rem;
+      padding-top: 1rem;
+      border-top: 2px dashed var(--ink-dark);
+    }
+
+    .quest-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.72rem 1rem;
+      border: 2.5px solid var(--ink-dark);
+      box-shadow: 4px 4px 0px var(--ink-dark);
+      transition: transform var(--transition-snap), box-shadow var(--transition-snap), background var(--transition-snap);
+    }
+
+    .quest-btn-live {
+      background: var(--cyber-cyan);
+      color: var(--ink-dark);
+    }
+
+    .quest-btn-live:hover {
+      background: var(--sunshine-yellow);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink-dark);
+    }
+
+    /* ==========================================================================
+       8. CH. 03 // ARSENAL (SKILLS SECTION)
+       ========================================================================== */
+    .arsenal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .skill-tree-card {
+      background: var(--panel-white);
+      border: var(--border-ink);
+      box-shadow: var(--shadow-hard);
+      padding: 1.65rem;
+      transition: transform var(--transition-snap), box-shadow var(--transition-snap);
+    }
+
+    .skill-tree-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px var(--cyber-cyan);
+    }
+
+    .tree-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 3px solid var(--ink-dark);
+    }
+
+    .tree-title {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    .tree-element {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border: 2px solid var(--ink-dark);
+      white-space: nowrap;
+    }
+
+    .elem-pink { background: var(--sakura-pink); color: var(--panel-white); }
+    .elem-cyan { background: var(--cyber-cyan); color: var(--ink-dark); }
+    .elem-yellow { background: var(--sunshine-yellow); color: var(--ink-dark); }
+
+    .skill-meter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .skill-meter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .skill-rank-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--ink-dark);
+      color: var(--sunshine-yellow);
+      padding: 0.08rem 0.45rem;
+      white-space: nowrap;
+    }
+
+    .power-bar-outer {
+      height: 12px;
+      background: var(--paper-bg);
+      border: 2px solid var(--ink-dark);
+      overflow: hidden;
+    }
+
+    .power-bar-inner {
+      height: 100%;
+      transform-origin: left;
+      animation: fillGauge 1.2s ease-out forwards;
+    }
+
+    .bar-pink { background: var(--sakura-pink); }
+    .bar-cyan { background: var(--cyber-cyan); }
+    .bar-yellow { background: var(--sunshine-yellow); }
+
+    /* ==========================================================================
+       9. CH. 04 // EDUCATION (ACADEMIC TIMELINE)
+       ========================================================================== */
+    .arc-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .arc-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.55rem;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 4px;
+      background: var(--ink-dark);
+    }
+
+    .arc-panel {
+      background: var(--panel-white);
+      border: var(--border-ink);
+      box-shadow: var(--shadow-hard);
+      padding: 1.65rem 1.85rem;
+      position: relative;
+      transition: transform var(--transition-snap), box-shadow var(--transition-snap);
+    }
+
+    .arc-panel:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px var(--sunshine-yellow);
+    }
+
+    .arc-panel::before {
+      content: '';
+      position: absolute;
+      left: -2.02rem;
+      top: 1.75rem;
+      width: 18px;
+      height: 18px;
+      background: var(--sakura-pink);
+      border: 3px solid var(--ink-dark);
+      transform: rotate(45deg);
+    }
+
+    .arc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .arc-episode {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.76rem;
+      background: var(--ink-dark);
+      color: var(--cyber-cyan);
+      padding: 0.24rem 0.65rem;
+      letter-spacing: 0.05em;
+    }
+
+    .arc-period {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--sunshine-yellow);
+      border: 2px solid var(--ink-dark);
+      padding: 0.18rem 0.65rem;
+    }
+
+    .arc-focus-badge {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--cyber-cyan);
+      color: var(--ink-dark);
+      border: 2px solid var(--ink-dark);
+      padding: 0.18rem 0.65rem;
+    }
+
+    .arc-role {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .arc-desc {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       10. CH. 05 // SUMMON (CONTACT BANNER & FOOTER)
+       ========================================================================== */
+    .summon-finale {
+      background: var(--ink-panel);
+      color: var(--panel-white);
+      border: 4px solid var(--ink-dark);
+      box-shadow: 12px 12px 0px var(--sakura-pink);
+      padding: 3.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summon-finale::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 214, 0, 0.14) 2px, transparent 2px);
+      background-size: 18px 18px;
+    }
+
+    .summon-content {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .summon-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: var(--sunshine-yellow);
+      color: var(--ink-dark);
+      border: 2px solid var(--ink-dark);
+      padding: 0.3rem 0.85rem;
+      box-shadow: 4px 4px 0px var(--cyber-cyan);
+      margin-bottom: 1.25rem;
+    }
+
+    .summon-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.08;
+      margin-bottom: 1rem;
+    }
+
+    .summon-title span {
+      color: var(--cyber-cyan);
+    }
+
+    .summon-subtitle {
+      color: #cbd5e1;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .summon-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn-summon-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.9rem 1.55rem;
+      background: var(--panel-white);
+      color: var(--ink-dark);
+      border: 3px solid var(--ink-dark);
+      box-shadow: 5px 5px 0px var(--cyber-cyan);
+      transition: transform var(--transition-snap), box-shadow var(--transition-snap), background var(--transition-snap);
+    }
+
+    .btn-summon-dark:hover {
+      background: var(--sunshine-yellow);
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0px var(--sakura-pink);
+    }
+
+    .manga-footer {
+      background: var(--panel-white);
+      border-top: 4px solid var(--ink-dark);
+      padding: 1.75rem 0;
+      margin-top: 2.5rem;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .top-jump {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--sunshine-yellow);
+      border: 2px solid var(--ink-dark);
+      padding: 0.4rem 0.9rem;
+      box-shadow: 3px 3px 0px var(--ink-dark);
+      transition: transform var(--transition-snap), background var(--transition-snap);
+    }
+
+    .top-jump:hover {
+      transform: translate(-2px, -2px);
+      background: var(--cyber-cyan);
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVE BREAKPOINTS (MOBILE, TABLET, DESKTOP)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .splash-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .arsenal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 740px) {
+      .quests-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hud-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hud-nav {
+        width: 100%;
+        gap: 0.35rem;
+      }
+
+      .hud-nav a {
+        font-size: 0.72rem;
+        padding: 0.38rem 0.55rem;
+      }
+
+      .manga-panel {
+        padding: 1.65rem 1.35rem;
+      }
+
+      .sfx-sticker {
+        position: static;
+        display: inline-block;
+        margin-bottom: 0.85rem;
+        transform: rotate(0deg);
+      }
+
+      .arc-timeline {
+        padding-left: 1.5rem;
+      }
+
+      .arc-panel::before {
+        left: -1.52rem;
+      }
+    }
+  </style>
 </head>
-<body>
-  <header class="topbar">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#home">FIRDAUS<span>.</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
-      <div class="nav-links" id="navLinks">
-        <a href="#home">HOME</a>
-        <a href="#about">ABOUT ME</a>
-        <a href="#projects">PROJECTS</a>
-        <a href="#activities">ACTIVITIES</a>
-        <a href="#toolkit">MY TOOLKIT</a>
-        <a href="#contact">CONTACT</a>
-      </div>
-    </nav>
+<body id="top">
+
+  <!-- Accessibility Skip Navigation Link -->
+  <a href="#main-content" class="skip-link">SKIP TO MAIN CONTENT &darr;</a>
+
+  <!-- Decorative Speed Lines Overlay -->
+  <div class="speed-lines-bg" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVIGATION HUD (STICKY MANGA HEADER)
+       ======================================================================== -->
+  <header class="hud-header">
+    <div class="hud-inner">
+      <a href="#top" class="hud-brand" aria-label="Irfan Wafiy Home">
+        <span>IRFAN.WAFIY</span>
+        <span class="hud-brand-tag">データ</span>
+      </a>
+
+      <nav aria-label="Primary Chapter Navigation">
+        <ul class="hud-nav">
+          <li><a href="#profile">01 // PROFILE</a></li>
+          <li><a href="#projects">02 // PROJECT</a></li>
+          <li><a href="#skills">03 // ARSENAL</a></li>
+          <li><a href="#education">04 // EDUCATION</a></li>
+          <li><a href="#contact" class="hud-summon-link">05 // SUMMON</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow"><span class="dot"></span> BACHELOR OF COMPUTER SCIENCE (DATA ENGINEERING) · UTM</div>
-          <p class="overline">PROFESSIONAL E-PORTFOLIO</p>
-          <h1>Hi, I'm<br><span>Muhammad Firdaus Bin Amir.</span></h1>
-          <p class="hero-subtitle">Aspiring Data Engineer · Active Learner · Future Innovator</p>
-          <p class="hero-copy">A Computer Science student passionate about data engineering, technology and continuous learning. I value academic development while actively contributing to university activities and events. Through these experiences, I continue to strengthen my technical knowledge, communication, teamwork and organisational skills.</p>
-          <div class="hero-socials">
-            <a class="social-link" href="https://github.com/Dauscidueye" target="_blank" rel="noopener">⌘ GitHub ↗</a>
-            <a class="social-link" href="https://www.linkedin.com/in/muhammad-firdaus-bin-amir-3604b1434/" target="_blank" rel="noopener">in LinkedIn ↗</a>
-            <a class="social-link" href="mailto:makwanimar@gmail.com">✉ Email</a>
-          </div>
-          <p class="hero-note">✦ ACADEMICALLY DRIVEN &nbsp; · &nbsp; ✦ ACTIVELY INVOLVED &nbsp; · &nbsp; ✦ CONTINUOUSLY GROWING</p>
-        </div>
-        <div class="portrait-frame">
-          <img class="portrait" src="images/portrait.jpeg" alt="Portrait of Muhammad Firdaus Bin Amir">
-          <div class="portrait-tag">Curious mind. Continuous learner.</div>
-        </div>
-      </div>
-    </section>
+  <main id="main-content">
+    <!-- ======================================================================
+         CH. 01 // PROFILE (CHARACTER SPLASH SCREEN HERO)
+         ====================================================================== -->
+    <section id="profile" class="hero-section">
+      <div class="container">
+        <div class="splash-grid">
+          <!-- Left Manga Story & Dialogue Panel -->
+          <div class="manga-panel hero-main-panel">
+            <span class="sfx-sticker" aria-hidden="true">DATA SYNC // ACTIVE!</span>
 
-    <section class="content-section tinted" id="about">
-      <div class="wrap">
-        <p class="section-kicker">01 / ABOUT ME</p>
-        <h2 class="section-title">My Journey, My Growth.</h2>
-        <p class="section-intro">Every stage of my education has shaped who I am today. Select a chapter below to explore my background, experiences and the people who have been part of the journey.</p>
+            <div>
+              <div class="class-badge">
+                <span class="class-lvl">UTM</span>
+                <span>DATA ENGINEERING STUDENT</span>
+              </div>
 
-        <div class="about-cards">
-          <button class="journey-card" data-panel="school" aria-expanded="true">
-            <span class="card-number">CHAPTER 01</span>
-            <h3>High School</h3>
-            <p>SMK Dusun Nanding · Science Stream</p>
-            <span class="card-action">Explore this chapter ↓</span>
-          </button>
-          <button class="journey-card" data-panel="matric" aria-expanded="false">
-            <span class="card-number">CHAPTER 02</span>
-            <h3>Matriculation</h3>
-            <p>Kolej Matrikulasi Kejuruteraan Kedah</p>
-            <span class="card-action">Explore this chapter ↓</span>
-          </button>
-          <button class="journey-card" data-panel="utm" aria-expanded="false">
-            <span class="card-number">CHAPTER 03</span>
-            <h3>University</h3>
-            <p>Universiti Teknologi Malaysia</p>
-            <span class="card-action">Explore this chapter ↓</span>
-          </button>
-        </div>
+              <h1 class="hero-headline">
+                Hello, My name is
+                <span class="name-gradient-ink">Muhammad Irfan Wafiy bin Amat Salihen</span>
+              </h1>
 
-        <article class="journey-panel active" id="panel-school">
-          <div class="panel-head"><div><h3>High School — SMK Dusun Nanding</h3><p class="panel-subtitle">Science Stream · Leadership · School Involvement</p></div></div>
-          <p class="panel-copy">My educational journey began at SMK Dusun Nanding, where I studied in the Science Stream. Beyond my academic studies, I took part in school life and developed leadership, responsibility and teamwork through my involvement in student activities.</p>
-          <ul class="experience-list">
-            <li>Science Stream student</li>
-            <li>Corporal in the Malaysian School Youth Cadet Corps (KRS)</li>
-            <li>Assistant Treasurer of the School Resource Centre</li>
-          </ul>
-          <div class="photo-grid">
-            <button class="photo-button" data-image="images/school-group.jpeg"><img src="images/school-group.jpeg" alt="School group activity"><span class="photo-caption">School memories and friendships</span></button>
-            <button class="photo-button" data-image="images/krs-corporal-appointment.jpeg"><img src="images/krs-corporal-appointment.jpeg" alt="KRS corporal appointment ceremony"><span class="photo-caption">KRS Corporal Appointment</span></button>
-            <button class="photo-button" data-image="images/school-graduation.jpeg"><img src="images/school-graduation.jpeg" alt="School graduation ceremony"><span class="photo-caption">A memorable academic milestone</span></button>
-          </div>
-        </article>
+              <div class="speech-bubble">
+                <p>
+                  I am a Bachelor of Computer Science (<strong>Data Engineering</strong>) student at <strong>Universiti Teknologi Malaysia (UTM)</strong> passionate about turning raw, complex information into reliable data systems. My journey combines relational database architecture, ETL pipelines, and analytical workflows with strong algorithmic problem-solving in <strong>C++</strong> and clean, semantic web engineering using <strong>HTML5</strong> and <strong>CSS3</strong>.
+                </p>
+              </div>
+            </div>
 
-        <article class="journey-panel" id="panel-matric">
-          <div class="panel-head"><div><h3>Matriculation — Kolej Matrikulasi Kejuruteraan Kedah</h3><p class="panel-subtitle">Electrical and Electronic Engineering</p></div></div>
-          <p class="panel-copy">My next chapter was at Kolej Matrikulasi Kejuruteraan Kedah, where I pursued Electrical and Electronic Engineering. During this time, I had the opportunity to take part in academic and extracurricular activities that strengthened my teamwork, leadership and problem-solving skills. One of my proudest achievements was winning 1st place in the STEMplosion event. I also served as an organiser for the Ultimate Frisbee competition, where I gained experience in planning activities, coordinating participants and working with a team.</p>
-          <div class="photo-grid four">
-            <button class="photo-button" data-image="images/matric-college.jpeg"><img src="images/matric-college.jpeg" alt="Matriculation college group"><span class="photo-caption">College community</span></button>
-            <button class="photo-button" data-image="images/matric-friends.jpeg"><img src="images/matric-friends.jpeg" alt="Matriculation friends"><span class="photo-caption">Friends and memories</span></button>
-            <button class="photo-button" data-image="images/stem-explosion.jpeg"><img src="images/stem-explosion.jpeg" alt="Taking part in the STEMplosion event"><span class="photo-caption">STEMplosion event</span></button>
-            <button class="photo-button" data-image="images/matric-activities.jpeg"><img src="images/matric-activities.jpeg" alt="Matriculation outdoor activity"><span class="photo-caption">College activities</span></button>
-          </div>
-        </article>
-
-        <article class="journey-panel" id="panel-utm">
-          <div class="panel-head"><div><h3>University — Universiti Teknologi Malaysia (UTM)</h3><p class="panel-subtitle">First Year · Computer Science (Data Engineering) with Honours</p></div></div>
-          <p class="panel-copy">I am currently pursuing a Bachelor of Computer Science (Data Engineering) with Honours at Universiti Teknologi Malaysia. Alongside my academic commitments, I enjoy contributing to campus activities and taking on opportunities that help me grow beyond the classroom.</p>
-          <ul class="experience-list">
-            <li>Served as an emcee during a fire drill activity.</li>
-            <li>Participated as a poetry reciter during Majlis Medal Dekan.</li>
-            <li>Contributed as a crew member for SUSKOM activities.</li>
-          </ul>
-          <div class="photo-grid">
-            <button class="photo-button" data-image="images/utm-emcee.jpeg"><img src="images/utm-emcee.jpeg" alt="Speaking at a university fire drill event"><span class="photo-caption">Emcee — Fire Drill</span></button>
-            <button class="photo-button" data-image="images/utm-medal-ceremony.jpeg"><img src="images/utm-medal-ceremony.jpeg" alt="University Medal Dean ceremony"><span class="photo-caption">Majlis Medal Dekan</span></button>
-            <button class="photo-button" data-image="images/utm-frisbee.jpeg"><img src="images/utm-frisbee.jpeg" alt="University frisbee activity"><span class="photo-caption">University activity and teamwork</span></button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="content-section" id="projects">
-      <div class="wrap">
-        <p class="section-kicker">02 / MY WORK</p>
-        <h2 class="section-title">Projects.</h2>
-        <p class="section-intro">A collection of ideas and projects developed through my learning in Computer Science. This section will grow as I gain more experience and complete new work.</p>
-        <details class="assignment-details">
-          <summary>
-            <span><span class="section-kicker">ASSIGNMENT 1</span><br>Industry Talk: Creative Thinking</span>
-          </summary>
-          <div class="assignment-content">
-            <img class="assignment-poster" src="images/industry-talk.jpg" alt="Industry Talk on Creative Thinking poster">
-            <p><strong>Speaker:</strong> Dr Zahari Othman, Director of the Centre for Teaching Thinking &amp; Innovation (CenT-TI)</p>
-            <p><strong>Date:</strong> 3 November 2026 · <strong>Time:</strong> 10.00 a.m. – 6.00 p.m. · <strong>Venue:</strong> BK1, Block N28</p>
-            <p><a class="social-link" href="documents/S04-G10.pdf" target="_blank" rel="noopener">View the full Industry Talk report (PDF) ↗</a></p>
-
-            <h3 class="reflection-title">My Reflection</h3>
-            <div class="reflection-copy">
-              <p>From the Industry Talk on Creative Thinking, I gained many valuable insights into different ways of thinking and how they can help me become a better problem-solver. The talk introduced me to the importance of critical, creative, mathematical and scientific thinking. I realised that solving a problem is not simply about finding an answer; it also involves understanding the situation, exploring possibilities, using evidence and choosing the most suitable solution.</p>
-              <p>Firstly, <strong>critical thinking</strong> teaches me to examine information carefully instead of accepting everything immediately. By asking questions, identifying the main issue and considering different points of view, I can make more informed decisions. This is useful when I face challenges because it helps me recognise the causes of a problem and evaluate whether a proposed solution is reasonable and reliable.</p>
-              <p>Secondly, <strong>creative thinking</strong> encourages me to look beyond familiar methods and develop new ideas. Rather than assuming there is only one correct approach, I can brainstorm, explore different possibilities and consider alternative solutions. This is especially important when the usual method does not work. Creative thinking allows me to approach challenges with an open mind and turn ideas into practical improvements.</p>
-              <p>Thirdly, <strong>mathematical thinking</strong> helps me solve problems in a logical and organised way. It involves recognising patterns, analysing numbers, making comparisons and using calculations to support decisions. In real situations, these skills can help me manage resources, interpret data and determine whether a solution is effective. It also reminds me to support my decisions with logical reasoning rather than guesses.</p>
-              <p>Finally, <strong>scientific thinking</strong> teaches me to investigate problems systematically. I can observe what is happening, ask questions, form a hypothesis, test it and analyse the results. If the outcome is not as expected, I can review my approach and try again. This process helps me understand problems based on evidence and encourages me to learn from mistakes.</p>
-              <p>Overall, the talk helped me understand that these four ways of thinking can work together when solving problems. Critical thinking helps me evaluate, creative thinking helps me generate ideas, mathematical thinking helps me analyse and reason, while scientific thinking helps me test solutions using evidence. I hope to practise these approaches in my studies, projects and everyday situations so that I can apply what I have learned in the real world and become a more thoughtful and effective problem-solver.</p>
+            <div class="hero-cta-row">
+              <a href="https://www.linkedin.com/in/muhammad-irfan-wafiy-bin-amat-salihen-4b0328443/" target="_blank" rel="noopener noreferrer" class="btn-manga btn-manga-primary">
+                <span>LINKEDIN</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              <a href="https://github.com/IrfanWafiy507" target="_blank" rel="noopener noreferrer" class="btn-manga btn-manga-secondary">
+                <span>GITHUB</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
             </div>
           </div>
-        </details>
 
-        <details class="assignment-details video-project-details">
-          <summary>
-            <span><span class="section-kicker">VIDEO PROJECT</span><br>The Data Engineering Lifecycle: Inside Lazada's 11.11 Sale</span>
-          </summary>
-          <div class="assignment-content">
-            <a href="https://www.youtube.com/watch?v=srDxe3DwI0M" target="_blank" rel="noopener" aria-label="Watch The Data Engineering Lifecycle video on YouTube">
-              <img class="assignment-poster" src="images/data-engineering-lifecycle.jpg" alt="The Data Engineering Lifecycle: Inside Lazada's 11.11 Sale — group presentation cover">
-            </a>
-            <p>This video presentation explores how the Data Engineering Lifecycle can be applied to Lazada's 11.11 mega sale, using the sale as a case study to explain how large volumes of data are handled.</p>
-            <p><strong>Project:</strong> The Data Engineering Lifecycle: Inside Lazada's 11.11 Sale</p>
-            <p><strong>Group:</strong> S04-G10 · Logic Labs</p>
-            <p><a class="social-link" href="https://www.youtube.com/watch?v=srDxe3DwI0M" target="_blank" rel="noopener">Watch the video on YouTube ↗</a></p>
+          <!-- Right Manga Character Card -->
+          <aside class="character-card" aria-label="Character Profile Stats">
+            <div class="avatar-stage">
+              <img
+                src="gambar profile.jpeg"
+                alt="Portrait of Muhammad Irfan Wafiy bin Amat Salihen"
+                class="profile-photo"
+                onerror="this.onerror=null; this.src='https://placehold.co/480x510/141624/00e5ff?text=IRFAN+WAFIY+%2F%2F+UNIT+01';"
+              />
+              <span class="avatar-hud-tag">UNIT: IRFAN-01</span>
+            </div>
+
+            <!-- 3 Animated Character Stat Bars -->
+            <div class="char-stats">
+              <div class="hud-stat-row">
+                <div class="hud-stat-label">
+                  <span>C++</span>
+                  <span>90%</span>
+                </div>
+                <div class="hud-bar-track" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="C++ proficiency 90%">
+                  <div class="hud-bar-fill fill-cpp"></div>
+                </div>
+              </div>
+
+              <div class="hud-stat-row">
+                <div class="hud-stat-label">
+                  <span>HTML</span>
+                  <span>92%</span>
+                </div>
+                <div class="hud-bar-track" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="HTML proficiency 92%">
+                  <div class="hud-bar-fill fill-html"></div>
+                </div>
+              </div>
+
+              <div class="hud-stat-row">
+                <div class="hud-stat-label">
+                  <span>CSS</span>
+                  <span>88%</span>
+                </div>
+                <div class="hud-bar-track" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="CSS proficiency 88%">
+                  <div class="hud-bar-fill fill-css"></div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ANIME TICKER STRIP
+         ====================================================================== -->
+    <div class="anime-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>DATA ENGINEERING STUDENT // UTM</span>
+        <span class="pink">&#9733; C++ ALGORITHMS &amp; DATA STRUCTURES</span>
+        <span class="cyan">&#9733; ETL PIPELINES &amp; ANALYTICS</span>
+        <span>SEMANTIC HTML5 &amp; CSS3</span>
+        <span class="pink">&#9733; CREATIVE THINKING &amp; HOTS</span>
+        <span class="cyan">&#9733; DESIGN THINKING &amp; FIGMA</span>
+        <span>DATA ENGINEERING STUDENT // UTM</span>
+        <span class="pink">&#9733; C++ ALGORITHMS &amp; DATA STRUCTURES</span>
+        <span class="cyan">&#9733; ETL PIPELINES &amp; ANALYTICS</span>
+        <span>SEMANTIC HTML5 &amp; CSS3</span>
+        <span class="pink">&#9733; CREATIVE THINKING &amp; HOTS</span>
+        <span class="cyan">&#9733; DESIGN THINKING &amp; FIGMA</span>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         CH. 02 // PROJECT (PROJECT BOARD)
+         ====================================================================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-title-wrap">
+            <span class="chapter-num">CH. 02 // PROJECT</span>
+            <h2 class="chapter-title">PROJECT</h2>
           </div>
-        </details>
-      </div>
-    </section>
+          <span class="jp-badge">任務ボード // SHOWCASE</span>
+        </div>
 
-    <section class="content-section" id="toolkit">
-      <div class="wrap">
-        <p class="section-kicker">03 / TECHNICAL TOOLKIT</p>
-        <h2 class="section-title">My Toolkit.</h2>
-        <p class="section-intro">The tools and technologies I am learning and using as a Computer Science student.</p>
-        <div class="skills-grid">
-          <article class="skill"><h3>C++</h3><p>Programming fundamentals, problem-solving and writing structured code.</p></article>
-          <article class="skill"><h3>HTML</h3><p>Creating and structuring content for web pages.</p></article>
-          <article class="skill"><h3>CSS</h3><p>Styling web pages and building clear, responsive layouts.</p></article>
-          <article class="skill"><h3>Figma</h3><p>Designing user interfaces, wireframes and visual prototypes.</p></article>
-          <article class="skill"><h3>GitHub</h3><p>Managing project files, tracking changes and publishing web projects.</p></article>
+        <div class="quests-grid">
+          <!-- CARD 1: INDUSTRY TALK: 1 -->
+          <article class="quest-panel">
+            <div class="quest-poster-frame">
+              <span class="rank-badge rank-s">INDUSTRY TALK: 1</span>
+              <img
+                src="gambar talk_1.jpeg"
+                alt="Industry Talk 1: Creative Thinking by Dr Zahari Othman"
+                class="talk-poster-img"
+                onerror="this.onerror=null; this.src='https://placehold.co/480x360/0b162c/ffd600?text=INDUSTRY+TALK+1+%2F%2F+CREATIVE+THINKING';"
+              />
+              <span class="quest-jp-tag">講義 // TALK 01</span>
+            </div>
+
+            <div class="quest-body">
+              <h3 class="quest-title">Creative Thinking &amp; Metacognitive Learning</h3>
+              <p class="quest-desc">
+                Attended an insightful session led by <strong>Dr. Zahari Othman</strong> (Director, Center for Teaching Thinking &amp; Innovation, CenT-TI) exploring Higher-Order Thinking Skills (HOTS)—integrating critical, creative, mathematical, and scientific thinking to engineer efficient, innovative solutions in Computer Science and Data Engineering.
+              </p>
+
+              <div class="reflection-box">
+                <span class="reflection-label">Simple Reflection</span>
+                <p>
+                  Over the next three years as a Data Engineering student, I plan to practice metacognitive learning regularly to assess my understanding, pinpoint weaknesses, and refine my study strategies—strengthening critical and creative problem-solving while collaborating actively with classmates and lecturers.
+                </p>
+              </div>
+
+              <div class="quest-footer">
+                <div class="loot-tags">
+                  <span class="loot-tag">CREATIVE THINKING</span>
+                  <span class="loot-tag">HOTS</span>
+                  <span class="loot-tag">METACOGNITIVE</span>
+                </div>
+                <div class="quest-actions">
+                  <a href="Assignment 1 S04-G11.pdf" target="_blank" rel="noopener noreferrer" class="quest-btn quest-btn-live">
+                    <span>LAUNCH REPORT</span>
+                    <span aria-hidden="true">&#8599;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: INDUSTRY TALK: 2, CASE STUDY ORTECH -->
+          <article class="quest-panel">
+            <div class="quest-poster-frame poster-ortech">
+              <span class="rank-badge rank-s">INDUSTRY TALK: 2, CASE STUDY ORTECH</span>
+              <img
+                src="gambar ortech.jpeg"
+                alt="Industry Talk 2: Case Study ORTECH by Muhammad Haziq"
+                class="talk-poster-img"
+                onerror="this.onerror=null; this.src='https://placehold.co/480x360/070d1f/00e5ff?text=INDUSTRY+TALK+2+%2F%2F+ORTECH';"
+              />
+              <span class="quest-jp-tag">事例 // ORTECH</span>
+            </div>
+
+            <div class="quest-body">
+              <h3 class="quest-title">Analytics Engineering in Practice — ORTECH</h3>
+              <p class="quest-desc">
+                Industrial case study presented by <strong>Muhammad Haziq</strong> (Manager, Analytics Engineering, ORTECH), examining real-world industry data pipelines, modern data warehousing architecture, and how analytics engineers transform raw operational datasets into reliable, actionable business intelligence.
+              </p>
+
+              <div class="reflection-box reflection-cyan">
+                <span class="reflection-label">Simple Reflection</span>
+                <p>
+                  This session bridged academic database concepts with real enterprise workflows—showing me how clean data modeling, pipeline observability, and domain context directly drive trustworthy organizational decisions.
+                </p>
+              </div>
+
+              <div class="quest-footer">
+                <div class="loot-tags">
+                  <span class="loot-tag">ANALYTICS ENG</span>
+                  <span class="loot-tag">DATA PIPELINES</span>
+                  <span class="loot-tag">CASE STUDY</span>
+                </div>
+                <div class="quest-actions">
+                  <a href="#projects" class="quest-btn quest-btn-live">
+                    <span>LAUNCH REPORT</span>
+                    <span aria-hidden="true">&#8599;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: DESIGN THINKING & FIGMA PROJECT -->
+          <article class="quest-panel">
+            <div class="quest-art-frame art-yellow">
+              <span class="rank-badge rank-a">DESIGN THINKING &amp; FIGMA PROJECT</span>
+              <!-- Crisp Inline SVG UI/UX Wireframe & Figma Prototype Illustration -->
+              <svg class="quest-svg-illustration" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UI/UX Wireframe and Figma Prototype Illustration">
+                <!-- Canvas Frame -->
+                <rect x="26" y="14" width="166" height="112" rx="6" fill="#ffffff" stroke="#0d0d12" stroke-width="3.5" />
+                <rect x="26" y="14" width="166" height="22" fill="#0d0d12" />
+                <circle cx="38" cy="25" r="3.5" fill="#ff2a85" />
+                <circle cx="49" cy="25" r="3.5" fill="#ffd600" />
+                <circle cx="60" cy="25" r="3.5" fill="#00e5ff" />
+                <!-- Wireframe Blocks -->
+                <rect x="38" y="46" width="68" height="32" rx="4" fill="#00e5ff" stroke="#0d0d12" stroke-width="2.5" />
+                <rect x="114" y="46" width="66" height="13" rx="3" fill="#ff2a85" stroke="#0d0d12" stroke-width="2" />
+                <rect x="114" y="65" width="52" height="13" rx="3" fill="#f6f7fc" stroke="#0d0d12" stroke-width="2" />
+                <rect x="38" y="88" width="142" height="26" rx="4" fill="#ffd600" stroke="#0d0d12" stroke-width="2.5" />
+                <!-- Connector Node & Cursor -->
+                <path d="M180 62 C205 62, 205 92, 224 92" stroke="#0d0d12" stroke-width="3" stroke-dasharray="4 3" />
+                <circle cx="180" cy="62" r="4.5" fill="#ff2a85" stroke="#0d0d12" stroke-width="2" />
+                <!-- Figma Component Card -->
+                <rect x="210" y="34" width="48" height="72" rx="6" fill="#141624" stroke="#0d0d12" stroke-width="3" />
+                <circle cx="226" cy="54" r="7" fill="#ff2a85" />
+                <circle cx="241" cy="54" r="7" fill="#a3e635" />
+                <circle cx="226" cy="70" r="7" fill="#8b5cf6" />
+                <circle cx="241" cy="70" r="7" fill="#00e5ff" />
+                <circle cx="226" cy="86" r="7" fill="#ffd600" />
+              </svg>
+              <span class="quest-jp-tag">設計 // FIGMA</span>
+            </div>
+
+            <div class="quest-body">
+              <h3 class="quest-title">User-Centered Interface &amp; Workflow Prototype</h3>
+              <p class="quest-desc">
+                Applied the five-stage Design Thinking methodology—<strong>Empathize, Define, Ideate, Prototype, and Test</strong>—to craft an intuitive, interactive user interface prototype in Figma, translating user pain points into structured wireframes and cohesive visual flows.
+              </p>
+
+              <div class="quest-footer">
+                <div class="loot-tags">
+                  <span class="loot-tag">FIGMA</span>
+                  <span class="loot-tag">DESIGN THINKING</span>
+                  <span class="loot-tag">UI/UX</span>
+                </div>
+                <div class="quest-actions">
+                  <a href="#projects" class="quest-btn quest-btn-live">
+                    <span>VIEW PROTOTYPE</span>
+                    <span aria-hidden="true">&#8599;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4: DATA ENGINEERING LIFECYCLE VIDEO -->
+          <article class="quest-panel">
+            <div class="quest-art-frame art-violet">
+              <span class="rank-badge rank-a">DATA ENGINEERING LIFECYCLE VIDEO</span>
+              <!-- Crisp Inline SVG Data Pipeline & Video Player Illustration -->
+              <svg class="quest-svg-illustration" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Data Engineering Pipeline and Video Player Illustration">
+                <!-- Pipeline Nodes -->
+                <rect x="18" y="24" width="54" height="34" rx="5" fill="#ffd600" stroke="#0d0d12" stroke-width="3" />
+                <text x="45" y="45" font-family="monospace" font-weight="800" font-size="11" fill="#0d0d12" text-anchor="middle">INGEST</text>
+
+                <line x1="72" y1="41" x2="108" y2="41" stroke="#ffffff" stroke-width="3.5" />
+                <polygon points="106,35 115,41 106,47" fill="#00e5ff" />
+
+                <rect x="115" y="24" width="54" height="34" rx="5" fill="#00e5ff" stroke="#0d0d12" stroke-width="3" />
+                <text x="142" y="45" font-family="monospace" font-weight="800" font-size="11" fill="#0d0d12" text-anchor="middle">ETL</text>
+
+                <line x1="169" y1="41" x2="205" y2="41" stroke="#ffffff" stroke-width="3.5" />
+                <polygon points="203,35 212,41 203,47" fill="#a3e635" />
+
+                <rect x="212" y="24" width="50" height="34" rx="5" fill="#a3e635" stroke="#0d0d12" stroke-width="3" />
+                <text x="237" y="45" font-family="monospace" font-weight="800" font-size="11" fill="#0d0d12" text-anchor="middle">SERVE</text>
+
+                <!-- Video Player Deck -->
+                <rect x="52" y="72" width="176" height="52" rx="7" fill="#141624" stroke="#0d0d12" stroke-width="3.5" />
+                <circle cx="90" cy="98" r="15" fill="#ff2a85" stroke="#ffffff" stroke-width="2" />
+                <polygon points="86,91 98,98 86,105" fill="#ffffff" />
+                <rect x="116" y="90" width="94" height="6" rx="3" fill="#434963" />
+                <rect x="116" y="90" width="62" height="6" rx="3" fill="#00e5ff" />
+                <rect x="116" y="103" width="48" height="5" rx="2.5" fill="#ffd600" />
+              </svg>
+              <span class="quest-jp-tag">動画 // LIFECYCLE</span>
+            </div>
+
+            <div class="quest-body">
+              <h3 class="quest-title">End-to-End Data Engineering Lifecycle</h3>
+              <p class="quest-desc">
+                Visual walkthrough covering the core stages of the modern Data Engineering lifecycle—from raw source generation and ingestion, reliable storage, and structured transformation (ETL/ELT) to workflow orchestration and downstream analytics delivery.
+              </p>
+
+              <div class="quest-footer">
+                <div class="loot-tags">
+                  <span class="loot-tag">DATA LIFECYCLE</span>
+                  <span class="loot-tag">ETL / ELT</span>
+                  <span class="loot-tag">VIDEO</span>
+                </div>
+                <div class="quest-actions">
+                  <a href="https://youtu.be/g62pr6G20fw" target="_blank" rel="noopener noreferrer" class="quest-btn quest-btn-live">
+                    <span>LAUNCH VIDEO</span>
+                    <span aria-hidden="true">&#9654;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="content-section tinted" id="activities">
-      <div class="wrap">
-        <p class="section-kicker">03 / BEYOND THE CLASSROOM</p>
-        <h2 class="section-title">Activities & Contributions.</h2>
-        <p class="section-intro">I believe university is also a place to build confidence, meet people and contribute to a wider community. My event and activity experiences help me practise communication, teamwork and responsibility.</p>
-        <div class="university-highlights">
-          <article class="highlight"><img src="images/utm-emcee.jpeg" alt="University fire drill emcee"><div class="highlight-body"><h3>Event Emcee</h3><p>Taking the role of emcee during a fire drill activity, developing confidence and public-speaking experience.</p></div></article>
-          <article class="highlight"><img src="images/utm-medal-ceremony.jpeg" alt="Majlis Medal Dekan"><div class="highlight-body"><h3>Poetry Recitation</h3><p>Participating as a poetry reciter during Majlis Medal Dekan, contributing to a formal university occasion.</p></div></article>
-          <article class="highlight"><img src="images/utm-frisbee.jpeg" alt="University sports activity"><div class="highlight-body"><h3>SUSKOM Crew & Activities</h3><p>Contributing as a crew member and taking part in campus activities that encourage collaboration and student engagement.</p></div></article>
+    <!-- ======================================================================
+         CH. 03 // ARSENAL (SKILLS SECTION)
+         ====================================================================== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-title-wrap">
+            <span class="chapter-num">CH. 03 // ARSENAL</span>
+            <h2 class="chapter-title">SKILL ARSENAL</h2>
+          </div>
+          <span class="jp-badge">技術ツリー // TECH STACK</span>
+        </div>
+
+        <div class="arsenal-grid">
+          <!-- Panel 1: Core Programming & Algorithms -->
+          <div class="skill-tree-card">
+            <div class="tree-header">
+              <h3 class="tree-title">Core Programming &amp; Algorithms</h3>
+              <span class="tree-element elem-pink">LOGIC</span>
+            </div>
+
+            <div class="skill-meter-list">
+              <div>
+                <div class="skill-meter-top">
+                  <span>C++</span>
+                  <span class="skill-rank-pill">90% // S</span>
+                </div>
+                <div class="power-bar-outer">
+                  <div class="power-bar-inner bar-pink" style="width: 90%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-meter-top">
+                  <span>Data Structures &amp; Algorithms</span>
+                  <span class="skill-rank-pill">86% // A+</span>
+                </div>
+                <div class="power-bar-outer">
+                  <div class="power-bar-inner bar-pink" style="width: 86%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-meter-top">
+                  <span>Problem Solving</span>
+                  <span class="skill-rank-pill">92% // S</span>
+                </div>
+                <div class="power-bar-outer">
+                  <div class="power-bar-inner bar-pink" style="width: 92%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Data Engineering & Systems -->
+          <div class="skill-tree-card">
+            <div class="tree-header">
+              <h3 class="tree-title">Data Engineering &amp; Systems</h3>
+              <span class="tree-element elem-cyan">DATA</span>
+            </div>
+
+            <div class="skill-meter-list">
+              <div>
+                <div class="skill-meter-top">
+                  <span>SQL &amp; Relational Databases</span>
+                  <span class="skill-rank-pill">88% // S</span>
+                </div>
+                <div class="power-bar-outer">
+                  <div class="power-bar-inner bar-cyan" style="width: 88%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-meter-top">
+                  <span>ETL &amp; Data Modeling</span>
+                  <span class="skill-rank-pill">85% // A+</span>
+                </div>
+                <div class="power-bar-outer">
+                  <div class="power-bar-inner bar-cyan" style="width: 85%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-meter-top">
+                  <span>Analytics Fundamentals</span>
+                  <span class="skill-rank-pill">87% // A+</span>
+                </div>
+                <div class="power-bar-outer">
+                  <div class="power-bar-inner bar-cyan" style="width: 87%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Web & Design Craft -->
+          <div class="skill-tree-card">
+            <div class="tree-header">
+              <h3 class="tree-title">Web &amp; Design Craft</h3>
+              <span class="tree-element elem-yellow">CRAFT</span>
+            </div>
+
+            <div class="skill-meter-list">
+              <div>
+                <div class="skill-meter-top">
+                  <span>HTML5 Semantic Markup</span>
+                  <span class="skill-rank-pill">92% // S</span>
+                </div>
+                <div class="power-bar-outer">
+                  <div class="power-bar-inner bar-yellow" style="width: 92%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-meter-top">
+                  <span>CSS3 &amp; Responsive Layouts</span>
+                  <span class="skill-rank-pill">88% // S</span>
+                </div>
+                <div class="power-bar-outer">
+                  <div class="power-bar-inner bar-yellow" style="width: 88%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-meter-top">
+                  <span>Figma &amp; Design Thinking</span>
+                  <span class="skill-rank-pill">85% // A+</span>
+                </div>
+                <div class="power-bar-outer">
+                  <div class="power-bar-inner bar-yellow" style="width: 85%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="content-section tinted" id="reflection">
-      <div class="wrap">
-        <p class="section-kicker">04 / REFLECTION</p>
-        <h2 class="section-title">Learning Beyond Limits.</h2>
-        <div class="reflection">My journey from secondary school to matriculation and now university has taught me that growth comes from both academic effort and new experiences. I want to keep strengthening my technical foundation while staying involved, learning from others and taking opportunities to develop as a person. My goal is to become a capable, adaptable and responsible future Data Engineer.</div>
+    <!-- ======================================================================
+         CH. 04 // EDUCATION (ACADEMIC TIMELINE)
+         ====================================================================== -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-title-wrap">
+            <span class="chapter-num">CH. 04 // EDUCATION</span>
+            <h2 class="chapter-title">EDUCATION</h2>
+          </div>
+          <span class="jp-badge">学歴記録 // CHRONICLE</span>
+        </div>
+
+        <div class="arc-timeline">
+          <!-- ARC 03 // UNIVERSITY -->
+          <article class="arc-panel">
+            <div class="arc-meta">
+              <span class="arc-episode">ARC 03 // UNIVERSITY</span>
+              <span class="arc-period">BACHELOR OF COMPUTER SCIENCE (DATA ENGINEERING)</span>
+            </div>
+            <h3 class="arc-role">UNIVERSITI TEKNOLOGI MALAYSIA (UTM)</h3>
+            <p class="arc-desc">
+              Pursuing a Bachelor of Computer Science (Data Engineering) at Universiti Teknologi Malaysia (UTM)—focusing on relational database architecture, ETL workflows, data warehousing, and structured analytical systems while building efficient software solutions in C++, modern web technologies, and engaging actively with industry practitioners.
+            </p>
+          </article>
+
+          <!-- ARC 02 // MATRICULATION -->
+          <article class="arc-panel">
+            <div class="arc-meta">
+              <span class="arc-episode">ARC 02 // MATRICULATION</span>
+              <span class="arc-period">KMJ</span>
+              <span class="arc-focus-badge">FOCUS: PHYSICAL SCIENCE</span>
+            </div>
+            <h3 class="arc-role">JOHOR MATRICULATION COLLEGE</h3>
+            <p class="arc-desc">
+              Completed pre-university studies in the Physical Science stream at Johor Matriculation College (KMJ), building strong analytical, mathematical, and scientific reasoning foundations across Mathematics, Physics, Chemistry, and Computer Science fundamentals alongside early programming and structured problem-solving.
+            </p>
+          </article>
+
+          <!-- ARC 01 // SECONDARY SCHOOL -->
+          <article class="arc-panel">
+            <div class="arc-meta">
+              <span class="arc-episode">ARC 01 // SECONDARY SCHOOL</span>
+              <span class="arc-period">SMKTND</span>
+              <span class="arc-focus-badge">FOCUS: SPM STUDY</span>
+            </div>
+            <h3 class="arc-role">SEKOLAH MENENGAH KEBANGSAAN TAMAN NUSA DAMAI</h3>
+            <p class="arc-desc">
+              Completed secondary education leading to the Sijil Pelajaran Malaysia (SPM) examination at Sekolah Menengah Kebangsaan Taman Nusa Damai (SMKTND)—cultivating academic discipline, STEM fundamentals, and an early curiosity in computing and web technologies.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="content-section contact" id="contact">
-      <div class="wrap">
-        <p class="section-kicker">05 / CONTACT</p>
-        <h2 class="section-title">Let's Connect.</h2>
-        <p class="section-intro">Thank you for visiting my e-Portfolio. Feel free to connect with me through the platforms below.</p>
-        <div class="contact-links">
-          <a class="social-link" href="https://github.com/Dauscidueye" target="_blank" rel="noopener">⌘ GitHub ↗</a>
-          <a class="social-link" href="https://www.linkedin.com/in/muhammad-firdaus-bin-amir-3604b1434/" target="_blank" rel="noopener">in LinkedIn ↗</a>
-          <a class="social-link" href="mailto:makwanimar@gmail.com">✉ makwanimar@gmail.com</a>
+    <!-- ======================================================================
+         CH. 05 // SUMMON (CONTACT BANNER)
+         ====================================================================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="summon-finale">
+          <div class="summon-content">
+            <span class="summon-tag">召喚陣 // SUMMON PORTAL OPEN</span>
+            <h2 class="summon-title">
+              READY TO TEAM UP FOR THE <span>NEXT DATA QUEST?</span>
+            </h2>
+            <p class="summon-subtitle">
+              Whether you are a recruiter, lecturer, or fellow developer looking to collaborate on Data Engineering, C++, or web initiatives—connect with me on LinkedIn or explore my repositories on GitHub.
+            </p>
+
+            <div class="summon-buttons">
+              <a href="https://www.linkedin.com/in/muhammad-irfan-wafiy-bin-amat-salihen-4b0328443/" target="_blank" rel="noopener noreferrer" class="btn-manga btn-manga-primary">
+                <span>LINKEDIN</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+
+              <a href="https://github.com/IrfanWafiy507" target="_blank" rel="noopener noreferrer" class="btn-summon-dark">
+                <span>GITHUB</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer><div class="wrap footer-row"><span>© 2026 Muhammad Firdaus Bin Amir</span><span>FIRDAUS. · Learn · Grow · Innovate</span></div></footer>
+  <!-- ========================================================================
+       MANGA VOLUME FOOTER
+       ======================================================================== -->
+  <footer class="manga-footer">
+    <div class="container footer-flex">
+      <p>&copy; 2026 Muhammad Irfan Wafiy bin Amat Salihen — Built with Pure HTML5 &amp; CSS3 for GitHub Pages.</p>
+      <a href="#top" class="top-jump">TOP &uarr;</a>
+    </div>
+  </footer>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded photograph">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
-    <img id="lightboxImage" src="" alt="Expanded portfolio photograph">
-  </div>
-
-  <script>
-    const menuBtn = document.getElementById("menuBtn");
-    const navLinks = document.getElementById("navLinks");
-    menuBtn.addEventListener("click", () => {
-      const opened = navLinks.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", String(opened));
-    });
-    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuBtn.setAttribute("aria-expanded", "false");
-    }));
-
-    const journeyButtons = document.querySelectorAll(".journey-card");
-    const panels = document.querySelectorAll(".journey-panel");
-    journeyButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        const target = button.dataset.panel;
-        journeyButtons.forEach(item => item.setAttribute("aria-expanded", String(item === button)));
-        panels.forEach(panel => panel.classList.toggle("active", panel.id === "panel-" + target));
-      });
-    });
-
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImage = document.getElementById("lightboxImage");
-    document.querySelectorAll(".photo-button").forEach(button => {
-      button.addEventListener("click", () => {
-        lightboxImage.src = button.dataset.image;
-        lightbox.classList.add("open");
-      });
-    });
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      lightboxImage.src = "";
-    }
-    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", event => {
-      if (event.target === lightbox) closeLightbox();
-    });
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeLightbox();
-    });
-  </script>
 </body>
 </html>
